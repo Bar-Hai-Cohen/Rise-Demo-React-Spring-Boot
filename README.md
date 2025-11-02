@@ -1,4 +1,4 @@
-# Smart Budget Tracker — Frontend (React + Vite)
+# Round-up — Frontend (React + Vite)
 
 ## Quick start
 ```bash
