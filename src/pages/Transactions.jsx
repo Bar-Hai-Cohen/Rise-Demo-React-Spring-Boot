@@ -117,7 +117,7 @@ const AddButton = styled.button`
   cursor: pointer;
   transition: 0.2s;
   &:hover {
-    background: #00c56b;
+    background: #0081a8ff;
   }
 `;
 

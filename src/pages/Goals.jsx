@@ -292,6 +292,6 @@ const GoalInfo = styled.small`
 const Deadline = styled.small`
   display: block;
   margin-top: 6px;
-  color: rgba(0, 255, 100, 0.8);
+  color: rgba(0, 132, 141, 0.8);
   font-size: 0.8rem;
 `;

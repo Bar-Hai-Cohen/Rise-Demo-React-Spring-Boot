@@ -13,7 +13,7 @@
 .logo {
   font-weight: 700;
   font-size: 1.3rem;
-  color: #00a86b;
+  color: #0081a8ff;
   letter-spacing: 0.5px;
 }
 
@@ -27,13 +27,13 @@
 }
 
 .links a:hover {
-  color: #00a86b;
-  border-bottom: 2px solid #00a86b;
+  color: #0081a8ff;
+  border-bottom: 2px solid #0081a8ff;
 }
 
 .links a.active {
-  color: #00c56b;
-  border-bottom: 2px solid #00c56b;
+  color: #0081a8ff;
+  border-bottom: 2px solid #0081a8ff;
 }
 
 /* ========== MOBILE ========== */
