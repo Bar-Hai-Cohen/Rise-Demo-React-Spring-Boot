@@ -4,12 +4,12 @@ import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from "recha
 import styled from "styled-components";
 
 const COLORS = [
-  "#00C49F", // Food
-  "#FF8042", // Rent
-  "#0088FE", // Utilities
-  "#FFBB28", // Insurance
-  "#FF4D4D", // Other
-  "#A65FF3", // Fuel
+  "#00C49F", // 
+  "#FF8042", // 
+  "#0088FE", // 
+  "#FFBB28", // 
+  "#FF4D4D", // 
+  "#A65FF3", // 
 ];
 
 export const ExpensePieChart = ({ data }) => {
@@ -65,7 +65,7 @@ export const ExpensePieChart = ({ data }) => {
 
   return (
     <Wrapper>
-      <h3>Expense Breakdown (Current Month)</h3>
+      <h3> Invesment Breakdown (Current Year)</h3>
       <ResponsiveContainer width="100%" height={380}>
         <PieChart>
           <Pie

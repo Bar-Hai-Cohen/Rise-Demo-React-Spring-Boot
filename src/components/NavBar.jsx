@@ -1,10 +1,19 @@
+// ===== Logic =====
 import styled from "styled-components";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { FiMenu, FiX } from "react-icons/fi"; 
+import { FiMenu, FiX } from "react-icons/fi";
 
 const NavBar = () => {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+
+  // 🔹 פונקציית התנתקות
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    localStorage.removeItem("plan");
+    navigate("/login");
+  };
 
   return (
     <Bar>
@@ -16,9 +25,11 @@ const NavBar = () => {
         <Button to="/goals">Goals</Button>
         <Button to="/insights">Insights</Button>
 
-
+        {/* 🔹 כפתור התנתקות */}
+        <LogoutButton onClick={handleLogout}>Logout</LogoutButton>
       </Right>
 
+      {/* 🔹 תפריט מובייל */}
       <MenuButton onClick={() => setOpen(!open)}>
         {open ? <FiX /> : <FiMenu />}
       </MenuButton>
@@ -27,9 +38,11 @@ const NavBar = () => {
         <MobileMenu onClick={() => setOpen(false)}>
           <Link to="/transactions">Transactions</Link>
           <Link to="/dashboard">Dashboard</Link>
-          <Link to="/goals">Goals</Link>     
+          <Link to="/goals">Goals</Link>
           <Link to="/insights">Insights</Link>
 
+          {/* גם במובייל נוסיף את כפתור ההתנתקות */}
+          <LogoutLink onClick={handleLogout}>Logout</LogoutLink>
         </MobileMenu>
       )}
     </Bar>
@@ -38,7 +51,7 @@ const NavBar = () => {
 
 export default NavBar;
 
-
+// ===== Styling =====
 
 const Bar = styled.nav`
   display: flex;
@@ -78,9 +91,27 @@ const Button = styled(Link)`
   text-decoration: none;
   font-weight: 500;
   transition: 0.2s;
+
   &:hover {
     border-color: ${({ theme }) => theme.colors.accent};
     color: ${({ theme }) => theme.colors.accent};
+  }
+`;
+
+// 🔹 עיצוב מיוחד לכפתור logout
+const LogoutButton = styled.button`
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #ff4d4d;
+  background: transparent;
+  color: #ff4d4d;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+
+  &:hover {
+    background: #ff4d4d;
+    color: white;
   }
 `;
 
@@ -104,7 +135,7 @@ const MobileMenu = styled.div`
   background: ${({ theme }) => theme.colors.bg};
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
   padding: 10px 0;
@@ -112,8 +143,14 @@ const MobileMenu = styled.div`
   animation: fadeIn 0.2s ease-in-out;
 
   @keyframes fadeIn {
-    from {opacity: 0; transform: translateY(-5px);}
-    to {opacity: 1; transform: translateY(0);}
+    from {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   a {
@@ -125,5 +162,17 @@ const MobileMenu = styled.div`
       background: ${({ theme }) => theme.colors.card};
       color: ${({ theme }) => theme.colors.accent};
     }
+  }
+`;
+
+// 🔹 קישור logout בגרסת מובייל
+const LogoutLink = styled.p`
+  text-align: left;
+  color: #ff4d4d;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: 600;
+  &:hover {
+    background: rgba(255, 77, 77, 0.1);
   }
 `;

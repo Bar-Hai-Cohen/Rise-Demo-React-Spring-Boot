@@ -22,7 +22,7 @@ export const BarChartYear = ({ yearlyData, year, setYear }) => {
   return (
     <Wrapper>
       <Header>
-        <h3>Income vs Expenses ({year})</h3>
+        <h3> Savings Growth Over Time({year})</h3>
         <Controls>
           <Button onClick={() => handleChangeYear(-1)} disabled={!yearlyData[year - 1]}>
             ← Prev
@@ -47,8 +47,7 @@ export const BarChartYear = ({ yearlyData, year, setYear }) => {
             }}
           />
           <Legend />
-          <Bar dataKey="income" fill="#00C49F" radius={[6, 6, 0, 0]} />
-          <Bar dataKey="expense" fill="#FF4D4D" radius={[6, 6, 0, 0]} />
+          <Bar dataKey="income" fill="#00C49F" radius={[1, 1, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </Wrapper>

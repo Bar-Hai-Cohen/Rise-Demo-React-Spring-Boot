@@ -8,11 +8,11 @@ export const SummaryCards = ({ balance, income, expenses }) => (
       <Amount>{balance.toLocaleString()} ₪</Amount>
     </Card>
     <Card>
-      <Title>Income</Title>
+      <Title>Invested</Title>
       <Amount type="income">+{income.toLocaleString()} ₪</Amount>
     </Card>
     <Card>
-      <Title>Expenses</Title>
+      <Title>Profit</Title>
       <Amount type="expense">-{expenses.toLocaleString()} ₪</Amount>
     </Card>
   </Cards>

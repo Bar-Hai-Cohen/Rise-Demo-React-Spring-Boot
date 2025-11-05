@@ -31,12 +31,12 @@ export default function Dashboard() {
   };
 
   const expenseCategories = [
-    { category: "Food", value: 650 },
-    { category: "Fuel", value: 400 },
-    { category: "Utilities", value: 300 },
-    { category: "Rent", value: 800 },
-    { category: "Insurance", value: 200 },
-    { category: "Other", value: 150 },
+    { category: "Stocks", value: 650 },
+    { category: "Bonds", value: 400 },
+    { category: "Funds", value: 300 },
+    { category: "REITS", value: 800 },
+    { category: "ETFs", value: 200 },
+    { category: "Other Assets", value: 150 },
   ];
 
   // ===== Logic =====
