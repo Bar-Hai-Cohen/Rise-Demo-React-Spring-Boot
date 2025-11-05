@@ -36,7 +36,7 @@ export default function InvestmentPlan() {
   );
   localStorage.setItem("users", JSON.stringify(updatedUsers));
   localStorage.setItem("plan", JSON.stringify(plan));
-  navigate("/dashboard");
+  navigate("/saving-type");
 };
 
 

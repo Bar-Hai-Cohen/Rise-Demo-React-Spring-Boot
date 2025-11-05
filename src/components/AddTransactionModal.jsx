@@ -22,7 +22,6 @@ export default function AddTransactionModal({ onClose, onSave }) {
     "Health & Fitness",
     "Shopping",
     "Savings / Investments",
-    "Income",
     "Other",
   ];
 
@@ -78,12 +77,6 @@ export default function AddTransactionModal({ onClose, onSave }) {
             onChange={handleChange}
             required
           />
-
-          <Label>Type</Label>
-          <Select name="type" value={form.type} onChange={handleChange}>
-            <option value="income">Income</option>
-            <option value="expense">Expense</option>
-          </Select>
 
           <ButtonRow>
             <Button type="button" onClick={onClose}>Cancel</Button>

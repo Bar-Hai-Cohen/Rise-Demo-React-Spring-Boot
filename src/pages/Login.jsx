@@ -9,9 +9,9 @@ export default function Login() {
   const [isRegisterMode, setIsRegisterMode] = useState(false);
   const navigate = useNavigate();
 
+  // --- Helper functions ---
   const getUsers = () => JSON.parse(localStorage.getItem("users")) || [];
-  const saveUsers = (users) =>
-    localStorage.setItem("users", JSON.stringify(users));
+  const saveUsers = (users) => localStorage.setItem("users", JSON.stringify(users));
 
   const handleSubmit = () => {
     if (!username.trim() || !password.trim()) {
@@ -22,6 +22,7 @@ export default function Login() {
     let users = getUsers();
     let existingUser = users.find((u) => u.username === username);
 
+    // ---- REGISTER MODE ----
     if (isRegisterMode) {
       if (existingUser) {
         alert("שם המשתמש כבר קיים");
@@ -49,12 +50,13 @@ export default function Login() {
       return;
     }
 
-    // נשמור מי המשתמש הנוכחי
+    // ✅ Save logged-in user (without deleting others)
     localStorage.setItem("user", existingUser.username);
 
-    // נבדוק אם יש לו plan שמור
-    if (existingUser.plan) {
-      localStorage.setItem("plan", JSON.stringify(existingUser.plan));
+    // ✅ Check if user has existing plan
+    const savedPlan = localStorage.getItem(`plan_${existingUser.username}`);
+    if (savedPlan) {
+      localStorage.setItem("plan", savedPlan);
       navigate("/dashboard");
     } else {
       localStorage.removeItem("plan");
